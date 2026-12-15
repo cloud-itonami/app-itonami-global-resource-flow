@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-global-resource-flow-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiGlobalResourceFlow",
+  "ontologySha256": "e5db23b3fb08292ec8c3cf4f74a4bd844f017a5344d4f5fd7252fdf142f77fd9",
+  "ontologyMetadataSha256": "c1fce2d92c91231d98395f479d3bc2ea27cb44e46db8915f231f6c0231450fa2",
+  "sdkTreeSha256": "927021031ab3b4bc8d102374436306bc3a0a87847b3de818711ee11572fd1b3d",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3a9f724d13a00160dcbf230b59f61a68c952ad0e4a45452f8335223d05d66c23"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f1f4719d03718c1e11b83a3dae70374538260488f6fd90ab93702b900fde2abd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "471343e25677075e8b42738e98cc9e234e6ba440e4aa2bbf7aef1deb288206ef"
+    },
+    {
+      "path": "sdk/ontology/actions/deployAppView.ts",
+      "sha256": "106e566d465dba6e5ec9d4c44cf4eb89e49684f50673e9a607cd7a3ba81c80df"
+    },
+    {
+      "path": "sdk/ontology/actions/executeKotobaVerification.ts",
+      "sha256": "caff165bf0d96f3e4ea57744f793002d6bc019d0e6be42097c824a077a622c2d"
+    },
+    {
+      "path": "sdk/ontology/actions/recordMigrationProvenance.ts",
+      "sha256": "cdec89304eb03b5878f79983af60a904b70b1808c6e9474bc328a3a7a7896adc"
+    },
+    {
+      "path": "sdk/ontology/actions/registerResourceFlowApplication.ts",
+      "sha256": "7fe0d9ec695a2f8091747b6ffb47928092784b8d568a83055553ab7cbdf1ae5a"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCustodyChain.ts",
+      "sha256": "bc9cf4235d216b136d8e9af075e8b5e709d385556aff2e9b05ad509d5fe0e451"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "981319040eef64f05638fabc93f7861262970e5a82606efefa6ea81d8491e460"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f7ffbb405a8b32b2fb4f073b54aff5b409a5fbca3515a72b174ec1334cf49ae7"
+    },
+    {
+      "path": "sdk/ontology/objects/AppViewDeployment.ts",
+      "sha256": "05b49317e2d644ecda4ccba50e4e7a4ec5e30ed0135314ed13af346b3646e172"
+    },
+    {
+      "path": "sdk/ontology/objects/BlueprintDefinition.ts",
+      "sha256": "496abe77cf92741533fb04c98a90f52121b0c21600a0d611e18447145c0bc68e"
+    },
+    {
+      "path": "sdk/ontology/objects/CustodyRecord.ts",
+      "sha256": "e6c49c115e1391fee531d0112803a1c5f0ae9a578448624be1b4f98b8f2fd2a2"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaVerification.ts",
+      "sha256": "cd52de6b64f2d4eb6493f9a8926571b884f20c5998a958b735e9a8f61c92a513"
+    },
+    {
+      "path": "sdk/ontology/objects/MigrationProvenance.ts",
+      "sha256": "a7eae7b8c6ed28ba5b90c2fcddd71ea938ba7aaf1a99b5c3be871fe3acd639b1"
+    },
+    {
+      "path": "sdk/ontology/objects/ResourceFlowApplication.ts",
+      "sha256": "c440796d2adb1e82c6276e85366925e406ee58f817a8ef15006bc0694e0ae481"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-global-resource-flow
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.globalresourceflow.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-global-resource-flow")
+  (:iri-base "https://itonami.cloud/ns/global-resource-flow#")
+
+  (class :global-resource-flow/ResourceFlowApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:global-resource-flow/DomainGovernedArtifact])
+    (:primary-key :global-resource-flow/entityId)
+    (:required [:global-resource-flow/entityId :global-resource-flow/blueprintId :global-resource-flow/isicRev5Code :global-resource-flow/domainSlug :global-resource-flow/boundary])
+    (:invariant "Every CustodyRecord must have isVerified=true and a verifiedAt timestamp within the last 30 days.")
+    (:meaning "Enforces that extracted files are byte-identical to their source commit."))
+
+  (class :global-resource-flow/CustodyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:global-resource-flow/DomainGovernedArtifact])
+    (:primary-key :global-resource-flow/entityId)
+    (:required [:global-resource-flow/entityId :global-resource-flow/sourceCommit :global-resource-flow/sourcePath :global-resource-flow/byteCount :global-resource-flow/fileCount :global-resource-flow/verifiedAt :global-resource-flow/isVerified])
+    (:invariant "ResourceFlowApplication.isicRev5Code must match one of the ISIC Rev.5 structure table codes in cloud-itonami/app-itonami-org-un-isic.")
+    (:meaning "Ensures every application carries a valid ISIC Rev.5 classification."))
+
+  (class :global-resource-flow/KotobaVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:global-resource-flow/DomainGovernedArtifact])
+    (:primary-key :global-resource-flow/entityId)
+    (:required [:global-resource-flow/entityId :global-resource-flow/verificationScript :global-resource-flow/status :global-resource-flow/checkedAt :global-resource-flow/invariantCount :global-resource-flow/passedInvariants])
+    (:invariant "Every CustodyRecord must be linked to exactly one MigrationProvenance with matching sourceCommit and sourcePath.")
+    (:meaning "Guarantees that all extracted artifacts have a traceable migration record."))
+
+  (class :global-resource-flow/AppViewDeployment
+    (:extends [:kotoba/Resource])
+    (:implements [:global-resource-flow/DomainGovernedArtifact])
+    (:primary-key :global-resource-flow/entityId)
+    (:required [:global-resource-flow/entityId :global-resource-flow/viewId :global-resource-flow/framework :global-resource-flow/buildTool :global-resource-flow/isDeployed :global-resource-flow/lastBuildAt])
+    (:invariant "AppViewDeployment.isDeployed must be false unless the parent ResourceFlowApplication has at least one CustodyRecord with isVerified=true.")
+    (:meaning "Prevents deployment of unverified application views."))
+
+  (class :global-resource-flow/MigrationProvenance
+    (:extends [:kotoba/Resource])
+    (:implements [:global-resource-flow/DomainGovernedArtifact])
+    (:primary-key :global-resource-flow/entityId)
+    (:required [:global-resource-flow/entityId :global-resource-flow/sourceRepo :global-resource-flow/sourceCommit :global-resource-flow/sourcePath :global-resource-flow/targetPath :global-resource-flow/migratedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record documenting the extraction or migration of files from one repository path to another."))
+
+  (class :global-resource-flow/BlueprintDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:global-resource-flow/DomainGovernedArtifact])
+    (:primary-key :global-resource-flow/entityId)
+    (:required [:global-resource-flow/entityId :global-resource-flow/blueprintId :global-resource-flow/blueprintName :global-resource-flow/isicRev5Code :global-resource-flow/domainKeyword])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An EDN blueprint that declares domain classification, ISIC code, and resource-flow metadata for an application."))
+
+  (relation :global-resource-flow/applicationHasCustodyRecord
+    (:from :global-resource-flow/ResourceFlowApplication)
+    (:to :global-resource-flow/CustodyRecord)
+    (:foreign-key :global-resource-flow/entityId))
+
+  (relation :global-resource-flow/custodyRecordVerifiedBy
+    (:from :global-resource-flow/CustodyRecord)
+    (:to :global-resource-flow/KotobaVerification)
+    (:foreign-key :global-resource-flow/entityId))
+
+  (relation :global-resource-flow/applicationContainsAppView
+    (:from :global-resource-flow/ResourceFlowApplication)
+    (:to :global-resource-flow/AppViewDeployment)
+    (:foreign-key :global-resource-flow/entityId))
+
+  (relation :global-resource-flow/migrationProvenanceForApplication
+    (:from :global-resource-flow/MigrationProvenance)
+    (:to :global-resource-flow/ResourceFlowApplication)
+    (:foreign-key :global-resource-flow/entityId))
+
+  (relation :global-resource-flow/blueprintDefinesApplication
+    (:from :global-resource-flow/BlueprintDefinition)
+    (:to :global-resource-flow/ResourceFlowApplication)
+    (:foreign-key :global-resource-flow/entityId))
+
+  (action :global-resource-flow/register-resource-flow-application
+    (:target :global-resource-flow/ResourceFlowApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new application artifact with its blueprint ID, ISIC classification, and domain boundary."))
+
+  (action :global-resource-flow/verify-custody-chain
+    (:target :global-resource-flow/CustodyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the verify-custody.kotoba script to confirm byte-identical extraction and sets isVerified accordingly."))
+
+  (action :global-resource-flow/execute-kotoba-verification
+    (:target :global-resource-flow/KotobaVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a Kotoba S-form invariant check against a custody record or documentation claims."))
+
+  (action :global-resource-flow/deploy-app-view
+    (:target :global-resource-flow/AppViewDeployment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an App View Deployment as deployed and records the last build timestamp."))
+
+  (action :global-resource-flow/record-migration-provenance
+    (:target :global-resource-flow/MigrationProvenance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a file extraction or migration event from a source repository path to the target repository."))
+
+)
