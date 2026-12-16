@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-global-resource-flow
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.globalresourceflow.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-global-resource-flow")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2812)
+    (:md/sha256 "52127453eb291768e1e78bfbbf76254a1b7dbab8b436f08b13d6f3fe6c28869f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MCP_TOOLS.md")
+    (:md/role :doc)
+    (:md/bytes 3924)
+    (:md/sha256 "25ab8ac6a6ecd94c9b0edd6811b6d944a49b4b113a703d12368cadd4de23e7cf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6843)
+    (:md/sha256 "7377c021632c0a59ad9185850d618bd82db0efa48d335d45d674c1f9e404d8c3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 636)
+    (:md/sha256 "4ef7fafd6919188b8a5e3ef02a1b4e116cdb9d4d9efcb2f6bb7e92cbf06d94d2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 4963)
+    (:md/sha256 "4b75c5e5346391c6a722c4ca99d8b6d38fec850b4e5ea3e845392a9ec37dc3a8"))
+
+)

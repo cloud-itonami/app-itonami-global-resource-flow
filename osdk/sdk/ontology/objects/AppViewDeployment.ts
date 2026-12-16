@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResourceFlowApplication } from './ResourceFlowApplication.js';
+import type { BlueprintDefinition } from './BlueprintDefinition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,57 @@ import type {
 
 export namespace AppViewDeployment {
   export type PropertyKeys =
-    | 'buildTool'
+    | 'buildTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deployed'
+    | 'deploymentId'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'framework'
+    | 'frameworkVersion'
     | 'governanceStatus'
-    | 'isDeployed'
-    | 'lastBuildAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'uiSlug'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'viewId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly parentApplication: $SingleLinkAccessor<ResourceFlowApplication>;
+    readonly blueprintDefinition: $SingleLinkAccessor<BlueprintDefinition>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildTool'
+     *   display name: 'BuildTimestamp'
      */
-    readonly buildTool: $PropType['string'] | undefined;
+    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Deployed'
+     */
+    readonly deployed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeploymentId'
+     */
+    readonly deploymentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +89,9 @@ export namespace AppViewDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'Framework'
+     *   display name: 'FrameworkVersion'
      */
-    readonly framework: $PropType['string'] | undefined;
+    readonly frameworkVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +101,21 @@ export namespace AppViewDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeployed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDeployed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastBuildAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastBuildAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UiSlug'
+     */
+    readonly uiSlug: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +128,6 @@ export namespace AppViewDeployment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ViewId'
-     */
-    readonly viewId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface AppViewDeployment extends $ObjectTypeDefinition {
     strictProps: AppViewDeployment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AppViewDeployment';
-    description: 'A deployment unit representing the Svelte-based frontend view for a global UI application.';
+    description: 'A deployment record for the Svelte-based global UI application view, tracking build artifacts and serving configuration.';
     displayName: 'App View Deployment';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface AppViewDeployment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentApplication: $ObjectMetadata.Link<ResourceFlowApplication, false>;
+      blueprintDefinition: $ObjectMetadata.Link<BlueprintDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +182,33 @@ export interface AppViewDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildTool'
+       *   display name: 'BuildTimestamp'
        */
-      buildTool: $PropertyDef<'string', 'nullable', 'single'>;
+      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Deployed'
+       */
+      deployed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeploymentId'
+       */
+      deploymentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +230,9 @@ export interface AppViewDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Framework'
+       *   display name: 'FrameworkVersion'
        */
-      framework: $PropertyDef<'string', 'nullable', 'single'>;
+      frameworkVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +242,21 @@ export interface AppViewDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeployed'
+       *   display name: 'OntologyVerificationState'
        */
-      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastBuildAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastBuildAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UiSlug'
+       */
+      uiSlug: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +269,6 @@ export interface AppViewDeployment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ViewId'
-       */
-      viewId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.AppViewDeployment';
     status: 'ACTIVE';

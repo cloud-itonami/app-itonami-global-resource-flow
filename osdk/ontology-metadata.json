@@ -2,7 +2,7 @@
   "actionTypes": {
     "deploy-app-view": {
       "apiName": "deploy-app-view",
-      "description": "Marks an App View Deployment as deployed and records the last build timestamp.",
+      "description": "Creates or updates an App View deployment record for the Svelte-based global UI, tracking build artifacts and serving configuration.",
       "displayName": "Deploy App View",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "buildTool": {
+        "buildTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "BuildTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BuildTool",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -26,6 +35,24 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deployed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Deployed",
+          "required": false,
+          "typeClasses": []
+        },
+        "deploymentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeploymentId",
           "required": true,
           "typeClasses": []
         },
@@ -74,12 +101,12 @@
             }
           }
         },
-        "framework": {
+        "frameworkVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Framework",
+          "displayName": "FrameworkVersion",
           "required": true,
           "typeClasses": []
         },
@@ -118,22 +145,31 @@
             }
           }
         },
-        "isDeployed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsDeployed",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastBuildAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastBuildAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "uiSlug": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "UiSlug",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -153,15 +189,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "viewId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ViewId",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.deploy-app-view",
@@ -169,7 +196,7 @@
     },
     "execute-kotoba-verification": {
       "apiName": "execute-kotoba-verification",
-      "description": "Triggers a Kotoba S-form invariant check against a custody record or documentation claims.",
+      "description": "Executes a Kotoba S-form verification script against the ontology, recording pass/fail status and assertion counts.",
       "displayName": "Execute Kotoba Verification",
       "operations": [
         {
@@ -178,13 +205,22 @@
         }
       ],
       "parameters": {
-        "checkedAt": {
+        "assertionCount": {
           "dataType": {
-            "type": "timestamp"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "CheckedAt",
-          "required": true,
+          "displayName": "AssertionCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -211,6 +247,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExecutedAt",
           "required": true,
           "typeClasses": []
         },
@@ -276,31 +321,31 @@
             }
           }
         },
-        "invariantCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "InvariantCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "passedInvariants": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PassedInvariants",
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "passed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Passed",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +381,7 @@
     },
     "record-migration-provenance": {
       "apiName": "record-migration-provenance",
-      "description": "Logs a file extraction or migration event from a source repository path to the target repository.",
+      "description": "Records the provenance of an artifact migration from a source monorepo commit to the target repository, capturing path and byte fidelity.",
       "displayName": "Record Migration Provenance",
       "operations": [
         {
@@ -345,6 +390,24 @@
         }
       ],
       "parameters": {
+        "byteIdentical": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ByteIdentical",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,6 +506,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "sourceCommit": {
           "dataType": {
             "type": "string"
@@ -470,12 +551,12 @@
           "required": true,
           "typeClasses": []
         },
-        "targetPath": {
+        "targetRepo": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetPath",
+          "displayName": "TargetRepo",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +584,7 @@
     },
     "register-resource-flow-application": {
       "apiName": "register-resource-flow-application",
-      "description": "Registers a new application artifact with its blueprint ID, ISIC classification, and domain boundary.",
+      "description": "Registers a new resource-flow application with its blueprint reference, ISIC classification, and initial execution mode.",
       "displayName": "Register Resource Flow Application",
       "operations": [
         {
@@ -521,12 +602,12 @@
           "required": true,
           "typeClasses": []
         },
-        "boundary": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Boundary",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -637,6 +718,33 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -661,7 +769,7 @@
     },
     "verify-custody-chain": {
       "apiName": "verify-custody-chain",
-      "description": "Runs the verify-custody.kotoba script to confirm byte-identical extraction and sets isVerified accordingly.",
+      "description": "Runs the docs/verify-custody.kotoba script to validate that the custody chain is intact and all files are byte-identical to the source.",
       "displayName": "Verify Custody Chain",
       "operations": [
         {
@@ -676,7 +784,16 @@
           },
           "description": "",
           "displayName": "ByteCount",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -686,6 +803,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "custodyChainValid": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CustodyChainValid",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -733,6 +859,15 @@
             }
           }
         },
+        "extractionTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExtractionTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
         "fileCount": {
           "dataType": {
             "type": "integer"
@@ -777,21 +912,30 @@
             }
           }
         },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceCommit": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceCommit",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceCommitHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceCommitHash",
           "required": true,
           "typeClasses": []
         },
@@ -821,15 +965,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "VerifiedAt",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-custody-chain",
@@ -838,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-global-resource-flow under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AppViewDeployment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,12 +1084,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentApplication",
+          "apiName": "blueprintDefinition",
           "cardinality": "ONE",
-          "displayName": "parentApplication",
+          "displayName": "blueprintDefinition",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ResourceFlowApplication.application-contains-app-view.AppViewDeployment",
-          "objectTypeApiName": "ResourceFlowApplication",
+          "linkTypeRid": "ri.BlueprintDefinition.blueprint-app-view.AppViewDeployment",
+          "objectTypeApiName": "BlueprintDefinition",
           "status": "ACTIVE"
         }
       ],
@@ -970,7 +1097,7 @@
         "aliases": [],
         "apiName": "AppViewDeployment",
         "datasources": [],
-        "description": "A deployment unit representing the Svelte-based frontend view for a global UI application.",
+        "description": "A deployment record for the Svelte-based global UI application view, tracking build artifacts and serving configuration.",
         "displayName": "App View Deployment",
         "icon": {
           "color": "#2D72D2",
@@ -980,12 +1107,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "buildTool": {
+          "buildTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "BuildTimestamp",
+            "rid": "ri.AppViewDeployment.buildTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuildTool",
-            "rid": "ri.AppViewDeployment.buildTool",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AppViewDeployment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -998,6 +1137,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.AppViewDeployment.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deployed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Deployed",
+            "rid": "ri.AppViewDeployment.deployed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deploymentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeploymentId",
+            "rid": "ri.AppViewDeployment.deploymentId",
             "status": {
               "type": "active"
             },
@@ -1040,12 +1203,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "framework": {
+          "frameworkVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Framework",
-            "rid": "ri.AppViewDeployment.framework",
+            "displayName": "FrameworkVersion",
+            "rid": "ri.AppViewDeployment.frameworkVersion",
             "status": {
               "type": "active"
             },
@@ -1064,24 +1227,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDeployed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDeployed",
-            "rid": "ri.AppViewDeployment.isDeployed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AppViewDeployment.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastBuildAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastBuildAt",
-            "rid": "ri.AppViewDeployment.lastBuildAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AppViewDeployment.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "uiSlug": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "UiSlug",
+            "rid": "ri.AppViewDeployment.uiSlug",
             "status": {
               "type": "active"
             },
@@ -1111,18 +1286,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "viewId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ViewId",
-            "rid": "ri.AppViewDeployment.viewId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.AppViewDeployment",
@@ -1134,7 +1297,7 @@
     "BlueprintDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1143,11 +1306,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "definedApplications",
-          "cardinality": "MANY",
-          "displayName": "definedApplications",
-          "linkTypeRid": "ri.BlueprintDefinition.blueprint-defines-application.ResourceFlowApplication",
+          "apiName": "applications",
+          "cardinality": "ONE",
+          "displayName": "applications",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ResourceFlowApplication.application-blueprint.BlueprintDefinition",
           "objectTypeApiName": "ResourceFlowApplication",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "appViewDeployments",
+          "cardinality": "MANY",
+          "displayName": "appViewDeployments",
+          "linkTypeRid": "ri.BlueprintDefinition.blueprint-app-view.AppViewDeployment",
+          "objectTypeApiName": "AppViewDeployment",
           "status": "ACTIVE"
         }
       ],
@@ -1155,7 +1327,7 @@
         "aliases": [],
         "apiName": "BlueprintDefinition",
         "datasources": [],
-        "description": "An EDN blueprint that declares domain classification, ISIC code, and resource-flow metadata for an application.",
+        "description": "A declarative blueprint specification defining the structure, domain, and ISIC classification for a resource-flow application scaffold.",
         "displayName": "Blueprint Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1189,6 +1361,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BlueprintDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1201,12 +1385,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "domainKeyword": {
+          "domainSlug": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DomainKeyword",
-            "rid": "ri.BlueprintDefinition.domainKeyword",
+            "displayName": "DomainSlug",
+            "rid": "ri.BlueprintDefinition.domainSlug",
             "status": {
               "type": "active"
             },
@@ -1249,6 +1433,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fileCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FileCount",
+            "rid": "ri.BlueprintDefinition.fileCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1267,6 +1463,42 @@
             },
             "displayName": "IsicRev5Code",
             "rid": "ri.BlueprintDefinition.isicRev5Code",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BlueprintDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BlueprintDefinition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalBytes",
+            "rid": "ri.BlueprintDefinition.totalBytes",
             "status": {
               "type": "active"
             },
@@ -1307,7 +1539,7 @@
     "CustodyRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1320,16 +1552,16 @@
           "cardinality": "ONE",
           "displayName": "application",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ResourceFlowApplication.application-has-custody-record.CustodyRecord",
+          "linkTypeRid": "ri.ResourceFlowApplication.application-custody-chain.CustodyRecord",
           "objectTypeApiName": "ResourceFlowApplication",
           "status": "ACTIVE"
         },
         {
-          "apiName": "verifications",
+          "apiName": "migrationProvenance",
           "cardinality": "MANY",
-          "displayName": "verifications",
-          "linkTypeRid": "ri.CustodyRecord.custody-record-verified-by.KotobaVerification",
-          "objectTypeApiName": "KotobaVerification",
+          "displayName": "migrationProvenance",
+          "linkTypeRid": "ri.CustodyRecord.custody-migration-origin.MigrationProvenance",
+          "objectTypeApiName": "MigrationProvenance",
           "status": "ACTIVE"
         }
       ],
@@ -1337,7 +1569,7 @@
         "aliases": [],
         "apiName": "CustodyRecord",
         "datasources": [],
-        "description": "An immutable record tracking the provenance and custody chain of a file or artifact extracted from the monorepo.",
+        "description": "An immutable custody chain entry tracking the provenance and integrity of a resource-flow artifact through its lifecycle.",
         "displayName": "Custody Record",
         "icon": {
           "color": "#2D72D2",
@@ -1359,12 +1591,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CustodyRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.CustodyRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "custodyChainValid": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CustodyChainValid",
+            "rid": "ri.CustodyRecord.custodyChainValid",
             "status": {
               "type": "active"
             },
@@ -1407,6 +1663,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "extractionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExtractionTimestamp",
+            "rid": "ri.CustodyRecord.extractionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "fileCount": {
             "dataType": {
               "type": "integer"
@@ -1431,24 +1699,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.CustodyRecord.isVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CustodyRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceCommit": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceCommit",
-            "rid": "ri.CustodyRecord.sourceCommit",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CustodyRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceCommitHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceCommitHash",
+            "rid": "ri.CustodyRecord.sourceCommitHash",
             "status": {
               "type": "active"
             },
@@ -1490,18 +1770,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedAt",
-            "rid": "ri.CustodyRecord.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CustodyRecord",
@@ -1513,7 +1781,7 @@
     "KotobaVerification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1522,12 +1790,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "verifiedRecord",
+          "apiName": "application",
           "cardinality": "ONE",
-          "displayName": "verifiedRecord",
+          "displayName": "application",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CustodyRecord.custody-record-verified-by.KotobaVerification",
-          "objectTypeApiName": "CustodyRecord",
+          "linkTypeRid": "ri.ResourceFlowApplication.application-kotoba-checks.KotobaVerification",
+          "objectTypeApiName": "ResourceFlowApplication",
           "status": "ACTIVE"
         }
       ],
@@ -1535,7 +1803,7 @@
         "aliases": [],
         "apiName": "KotobaVerification",
         "datasources": [],
-        "description": "A Kotoba S-form verification run that checks invariants such as custody integrity or documentation claims.",
+        "description": "A Kotoba S-form verification run that validates ontology constraints, custody claims, and documentation assertions.",
         "displayName": "Kotoba Verification",
         "icon": {
           "color": "#2D72D2",
@@ -1545,12 +1813,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "checkedAt": {
+          "assertionCount": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "CheckedAt",
-            "rid": "ri.KotobaVerification.checkedAt",
+            "displayName": "AssertionCount",
+            "rid": "ri.KotobaVerification.assertionCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaVerification.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1593,6 +1873,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "executedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExecutedAt",
+            "rid": "ri.KotobaVerification.executedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1617,36 +1909,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "invariantCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "InvariantCount",
-            "rid": "ri.KotobaVerification.invariantCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "passedInvariants": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PassedInvariants",
-            "rid": "ri.KotobaVerification.passedInvariants",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.KotobaVerification.status",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaVerification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "passed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Passed",
+            "rid": "ri.KotobaVerification.passed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaVerification.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1699,7 +1991,7 @@
     "MigrationProvenance": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1708,11 +2000,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "migratedApplications",
-          "cardinality": "MANY",
-          "displayName": "migratedApplications",
-          "linkTypeRid": "ri.MigrationProvenance.migration-provenance-for-application.ResourceFlowApplication",
-          "objectTypeApiName": "ResourceFlowApplication",
+          "apiName": "custodyRecords",
+          "cardinality": "ONE",
+          "displayName": "custodyRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CustodyRecord.custody-migration-origin.MigrationProvenance",
+          "objectTypeApiName": "CustodyRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1720,7 +2013,7 @@
         "aliases": [],
         "apiName": "MigrationProvenance",
         "datasources": [],
-        "description": "A record documenting the extraction or migration of files from one repository path to another.",
+        "description": "A record of artifact migration from a source monorepo to the target repository, capturing commit, path, and byte-level fidelity.",
         "displayName": "Migration Provenance",
         "icon": {
           "color": "#2D72D2",
@@ -1730,6 +2023,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "byteIdentical": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ByteIdentical",
+            "rid": "ri.MigrationProvenance.byteIdentical",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MigrationProvenance.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1802,6 +2119,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MigrationProvenance.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MigrationProvenance.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "sourceCommit": {
             "dataType": {
               "type": "string"
@@ -1838,12 +2179,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetPath": {
+          "targetRepo": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetPath",
-            "rid": "ri.MigrationProvenance.targetPath",
+            "displayName": "TargetRepo",
+            "rid": "ri.MigrationProvenance.targetRepo",
             "status": {
               "type": "active"
             },
@@ -1884,7 +2225,7 @@
     "ResourceFlowApplication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1893,37 +2234,45 @@
       },
       "linkTypes": [
         {
+          "apiName": "blueprintDefinition",
+          "cardinality": "MANY",
+          "displayName": "blueprintDefinition",
+          "linkTypeRid": "ri.ResourceFlowApplication.application-blueprint.BlueprintDefinition",
+          "objectTypeApiName": "BlueprintDefinition",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "custodyRecords",
           "cardinality": "MANY",
           "displayName": "custodyRecords",
-          "linkTypeRid": "ri.ResourceFlowApplication.application-has-custody-record.CustodyRecord",
+          "linkTypeRid": "ri.ResourceFlowApplication.application-custody-chain.CustodyRecord",
           "objectTypeApiName": "CustodyRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "appViews",
+          "apiName": "kotobaVerifications",
           "cardinality": "MANY",
-          "displayName": "appViews",
-          "linkTypeRid": "ri.ResourceFlowApplication.application-contains-app-view.AppViewDeployment",
-          "objectTypeApiName": "AppViewDeployment",
+          "displayName": "kotobaVerifications",
+          "linkTypeRid": "ri.ResourceFlowApplication.application-kotoba-checks.KotobaVerification",
+          "objectTypeApiName": "KotobaVerification",
           "status": "ACTIVE"
         },
         {
-          "apiName": "migrationRecord",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "migrationRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MigrationProvenance.migration-provenance-for-application.ResourceFlowApplication",
-          "objectTypeApiName": "MigrationProvenance",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.global-resource-flow-to-repository-anchor.ResourceFlowApplication",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingBlueprint",
+          "apiName": "canonicalDomain",
           "cardinality": "ONE",
-          "displayName": "governingBlueprint",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BlueprintDefinition.blueprint-defines-application.ResourceFlowApplication",
-          "objectTypeApiName": "BlueprintDefinition",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.global-resource-flow-to-canonical-parent.ResourceFlowApplication",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2280,7 @@
         "aliases": [],
         "apiName": "ResourceFlowApplication",
         "datasources": [],
-        "description": "A top-level application artifact within the Itonami monorepo that declares its resource-flow domain and ISIC classification.",
+        "description": "A registered resource-flow application extracted or deployed within the global resource-flow platform, identified by its blueprint ID and ISIC classification.",
         "displayName": "Resource Flow Application",
         "icon": {
           "color": "#2D72D2",
@@ -1953,12 +2302,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "boundary": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Boundary",
-            "rid": "ri.ResourceFlowApplication.boundary",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResourceFlowApplication.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2049,6 +2398,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResourceFlowApplication.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.ResourceFlowApplication.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResourceFlowApplication.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -2079,54 +2464,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "globalResourceFlowGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "globalResourceFlowGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.global-resource-flow-to-repository-anchor.ResourceFlowApplication",
+          "objectTypeApiName": "ResourceFlowApplication",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "globalResourceFlowDomainItems",
+          "cardinality": "MANY",
+          "displayName": "globalResourceFlowDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.global-resource-flow-to-canonical-parent.ResourceFlowApplication",
+          "objectTypeApiName": "ResourceFlowApplication",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiGlobalResourceFlow",
-    "description": "Ontology for tracking global software resource allocations, custody chains, and application lifecycle across the Itonami monorepo ecosystem.",
-    "displayName": "Global Resource Flow",
+    "description": "Ontology for tracking resource-flow application lifecycles, custody chains, blueprint definitions, and Kotoba verification across the cloud-itonami global resource-flow platform.",
+    "displayName": "Global Resource Flow Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-global-resource-flow-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

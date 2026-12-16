@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-global-resource-flow under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objResourceFlowApplication = defineObject({
   apiName: "ResourceFlowApplication",
   displayName: "Resource Flow Application",
   pluralDisplayName: "Resource Flow Applications",
-  description: "A top-level application artifact within the Itonami monorepo that declares its resource-flow domain and ISIC classification.",
+  description: "A registered resource-flow application extracted or deployed within the global resource-flow platform, identified by its blueprint ID and ISIC classification.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,108 +137,14 @@ export const objResourceFlowApplication = defineObject({
     blueprintId: str(),
     isicRev5Code: str(),
     domainSlug: str(),
-    boundary: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCustodyRecord = defineObject({
-  apiName: "CustodyRecord",
-  displayName: "Custody Record",
-  pluralDisplayName: "Custody Records",
-  description: "An immutable record tracking the provenance and custody chain of a file or artifact extracted from the monorepo.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sourceCommit: str(),
-    sourcePath: str(),
-    byteCount: int(),
-    fileCount: int(),
-    verifiedAt: ts(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKotobaVerification = defineObject({
-  apiName: "KotobaVerification",
-  displayName: "Kotoba Verification",
-  pluralDisplayName: "Kotoba Verifications",
-  description: "A Kotoba S-form verification run that checks invariants such as custody integrity or documentation claims.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    verificationScript: str(),
-    status: str(),
-    checkedAt: ts(),
-    invariantCount: int(),
-    passedInvariants: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAppViewDeployment = defineObject({
-  apiName: "AppViewDeployment",
-  displayName: "App View Deployment",
-  pluralDisplayName: "App View Deployments",
-  description: "A deployment unit representing the Svelte-based frontend view for a global UI application.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    viewId: str(),
-    framework: str(),
-    buildTool: str(),
-    isDeployed: bool(),
-    lastBuildAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMigrationProvenance = defineObject({
-  apiName: "MigrationProvenance",
-  displayName: "Migration Provenance",
-  pluralDisplayName: "Migration Provenances",
-  description: "A record documenting the extraction or migration of files from one repository path to another.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sourceRepo: str(),
-    sourceCommit: str(),
-    sourcePath: str(),
-    targetPath: str(),
-    migratedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,7 +154,7 @@ export const objBlueprintDefinition = defineObject({
   apiName: "BlueprintDefinition",
   displayName: "Blueprint Definition",
   pluralDisplayName: "Blueprint Definitions",
-  description: "An EDN blueprint that declares domain classification, ISIC code, and resource-flow metadata for an application.",
+  description: "A declarative blueprint specification defining the structure, domain, and ISIC classification for a resource-flow application scaffold.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -213,18 +163,155 @@ export const objBlueprintDefinition = defineObject({
     blueprintId: str(),
     blueprintName: str(),
     isicRev5Code: str(),
-    domainKeyword: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    domainSlug: str(),
+    fileCount: int(),
+    totalBytes: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkApplicationHasCustodyRecord = defineLink({
-  apiName: "applicationHasCustodyRecord",
+export const objCustodyRecord = defineObject({
+  apiName: "CustodyRecord",
+  displayName: "Custody Record",
+  pluralDisplayName: "Custody Records",
+  description: "An immutable custody chain entry tracking the provenance and integrity of a resource-flow artifact through its lifecycle.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sourceCommitHash: str(),
+    sourcePath: str(),
+    extractionTimestamp: ts(),
+    fileCount: int(),
+    byteCount: int(),
+    custodyChainValid: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKotobaVerification = defineObject({
+  apiName: "KotobaVerification",
+  displayName: "Kotoba Verification",
+  pluralDisplayName: "Kotoba Verifications",
+  description: "A Kotoba S-form verification run that validates ontology constraints, custody claims, and documentation assertions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    verificationScript: str(),
+    passed: bool(),
+    executedAt: ts(),
+    assertionCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMigrationProvenance = defineObject({
+  apiName: "MigrationProvenance",
+  displayName: "Migration Provenance",
+  pluralDisplayName: "Migration Provenances",
+  description: "A record of artifact migration from a source monorepo to the target repository, capturing commit, path, and byte-level fidelity.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sourceRepo: str(),
+    sourceCommit: str(),
+    sourcePath: str(),
+    targetRepo: str(),
+    migratedAt: ts(),
+    byteIdentical: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objAppViewDeployment = defineObject({
+  apiName: "AppViewDeployment",
+  displayName: "App View Deployment",
+  pluralDisplayName: "App View Deployments",
+  description: "A deployment record for the Svelte-based global UI application view, tracking build artifacts and serving configuration.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    deploymentId: str(),
+    uiSlug: str(),
+    frameworkVersion: str(),
+    buildTimestamp: ts(),
+    deployed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkApplicationBlueprint = defineLink({
+  apiName: "applicationBlueprint",
+  one: {
+    object: objResourceFlowApplication,
+    metadata: {
+      apiName: "blueprintDefinition",
+      displayName: "blueprintDefinition",
+      pluralDisplayName: "blueprintDefinition",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBlueprintDefinition,
+    metadata: {
+      apiName: "applications",
+      displayName: "applications",
+      pluralDisplayName: "applications",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkApplicationCustodyChain = defineLink({
+  apiName: "applicationCustodyChain",
   one: {
     object: objResourceFlowApplication,
     metadata: {
@@ -246,103 +333,126 @@ export const linkApplicationHasCustodyRecord = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCustodyRecordVerifiedBy = defineLink({
-  apiName: "custodyRecordVerifiedBy",
+export const linkCustodyMigrationOrigin = defineLink({
+  apiName: "custodyMigrationOrigin",
   one: {
     object: objCustodyRecord,
     metadata: {
-      apiName: "verifications",
-      displayName: "verifications",
-      pluralDisplayName: "verifications",
+      apiName: "migrationProvenance",
+      displayName: "migrationProvenance",
+      pluralDisplayName: "migrationProvenance",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMigrationProvenance,
+    metadata: {
+      apiName: "custodyRecords",
+      displayName: "custodyRecords",
+      pluralDisplayName: "custodyRecords",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkApplicationKotobaChecks = defineLink({
+  apiName: "applicationKotobaChecks",
+  one: {
+    object: objResourceFlowApplication,
+    metadata: {
+      apiName: "kotobaVerifications",
+      displayName: "kotobaVerifications",
+      pluralDisplayName: "kotobaVerifications",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKotobaVerification,
     metadata: {
-      apiName: "verifiedRecord",
-      displayName: "verifiedRecord",
-      pluralDisplayName: "verifiedRecord",
+      apiName: "application",
+      displayName: "application",
+      pluralDisplayName: "application",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkApplicationContainsAppView = defineLink({
-  apiName: "applicationContainsAppView",
+export const linkBlueprintAppView = defineLink({
+  apiName: "blueprintAppView",
   one: {
-    object: objResourceFlowApplication,
+    object: objBlueprintDefinition,
     metadata: {
-      apiName: "appViews",
-      displayName: "appViews",
-      pluralDisplayName: "appViews",
+      apiName: "appViewDeployments",
+      displayName: "appViewDeployments",
+      pluralDisplayName: "appViewDeployments",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAppViewDeployment,
     metadata: {
-      apiName: "parentApplication",
-      displayName: "parentApplication",
-      pluralDisplayName: "parentApplication",
+      apiName: "blueprintDefinition",
+      displayName: "blueprintDefinition",
+      pluralDisplayName: "blueprintDefinition",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMigrationProvenanceForApplication = defineLink({
-  apiName: "migrationProvenanceForApplication",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "globalResourceFlowToRepositoryAnchor",
   one: {
-    object: objMigrationProvenance,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "migratedApplications",
-      displayName: "migratedApplications",
-      pluralDisplayName: "migratedApplications",
+      apiName: "globalResourceFlowGovernedRecords",
+      displayName: "globalResourceFlowGovernedRecords",
+      pluralDisplayName: "globalResourceFlowGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objResourceFlowApplication,
     metadata: {
-      apiName: "migrationRecord",
-      displayName: "migrationRecord",
-      pluralDisplayName: "migrationRecord",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkBlueprintDefinesApplication = defineLink({
-  apiName: "blueprintDefinesApplication",
+export const linkToCanonicalParent = defineLink({
+  apiName: "globalResourceFlowToCanonicalParent",
   one: {
-    object: objBlueprintDefinition,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "definedApplications",
-      displayName: "definedApplications",
-      pluralDisplayName: "definedApplications",
+      apiName: "globalResourceFlowDomainItems",
+      displayName: "globalResourceFlowDomainItems",
+      pluralDisplayName: "globalResourceFlowDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objResourceFlowApplication,
     metadata: {
-      apiName: "governingBlueprint",
-      displayName: "governingBlueprint",
-      pluralDisplayName: "governingBlueprint",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterResourceFlowApplication = defineCreateObjectAction({
   objectType: objResourceFlowApplication,
   apiName: "register-resource-flow-application",
   displayName: "Register Resource Flow Application",
-  description: "Registers a new application artifact with its blueprint ID, ISIC classification, and domain boundary.",
+  description: "Registers a new resource-flow application with its blueprint reference, ISIC classification, and initial execution mode.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -361,13 +471,13 @@ export const actionVerifyCustodyChain = defineCreateObjectAction({
   objectType: objCustodyRecord,
   apiName: "verify-custody-chain",
   displayName: "Verify Custody Chain",
-  description: "Runs the verify-custody.kotoba script to confirm byte-identical extraction and sets isVerified accordingly.",
+  description: "Runs the docs/verify-custody.kotoba script to validate that the custody chain is intact and all files are byte-identical to the source.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sourceCommit: reqStr(),
+    sourceCommitHash: reqStr(),
     sourcePath: reqStr(),
-    byteCount: reqInt(),
+    extractionTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,32 +490,13 @@ export const actionExecuteKotobaVerification = defineCreateObjectAction({
   objectType: objKotobaVerification,
   apiName: "execute-kotoba-verification",
   displayName: "Execute Kotoba Verification",
-  description: "Triggers a Kotoba S-form invariant check against a custody record or documentation claims.",
+  description: "Executes a Kotoba S-form verification script against the ontology, recording pass/fail status and assertion counts.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     verificationScript: reqStr(),
-    status: reqStr(),
-    checkedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDeployAppView = defineCreateObjectAction({
-  objectType: objAppViewDeployment,
-  apiName: "deploy-app-view",
-  displayName: "Deploy App View",
-  description: "Marks an App View Deployment as deployed and records the last build timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    viewId: reqStr(),
-    framework: reqStr(),
-    buildTool: reqStr(),
+    passed: reqBool(),
+    executedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,13 +509,32 @@ export const actionRecordMigrationProvenance = defineCreateObjectAction({
   objectType: objMigrationProvenance,
   apiName: "record-migration-provenance",
   displayName: "Record Migration Provenance",
-  description: "Logs a file extraction or migration event from a source repository path to the target repository.",
+  description: "Records the provenance of an artifact migration from a source monorepo commit to the target repository, capturing path and byte fidelity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     sourceRepo: reqStr(),
     sourceCommit: reqStr(),
     sourcePath: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDeployAppView = defineCreateObjectAction({
+  objectType: objAppViewDeployment,
+  apiName: "deploy-app-view",
+  displayName: "Deploy App View",
+  description: "Creates or updates an App View deployment record for the Svelte-based global UI, tracking build artifacts and serving configuration.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    deploymentId: reqStr(),
+    uiSlug: reqStr(),
+    frameworkVersion: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

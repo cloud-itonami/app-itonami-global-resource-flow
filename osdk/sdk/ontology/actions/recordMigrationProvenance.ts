@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordMigrationProvenance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    byteIdentical: {
+      displayName: 'ByteIdentical';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,6 +59,18 @@ export namespace recordMigrationProvenance {
       nullable: true;
       type: 'timestamp';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     sourceCommit: {
       displayName: 'SourceCommit';
       multiplicity: false;
@@ -65,8 +89,8 @@ export namespace recordMigrationProvenance {
       nullable: false;
       type: 'string';
     };
-    targetPath: {
-      displayName: 'TargetPath';
+    targetRepo: {
+      displayName: 'TargetRepo';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,9 +110,13 @@ export namespace recordMigrationProvenance {
   };
 
   /**
-   * Logs a file extraction or migration event from a source repository path to the target repository.
+   * Records the provenance of an artifact migration from a source monorepo commit to the target repository, capturing path and byte fidelity.
    */
   export interface Params {
+    readonly byteIdentical?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -101,13 +129,17 @@ export namespace recordMigrationProvenance {
 
     readonly migratedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly sourceCommit: ActionParam.PrimitiveType<'string'>;
 
     readonly sourcePath: ActionParam.PrimitiveType<'string'>;
 
     readonly sourceRepo: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetPath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetRepo?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace recordMigrationProvenance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs a file extraction or migration event from a source repository path to the target repository.
+     * Records the provenance of an artifact migration from a source monorepo commit to the target repository, capturing path and byte fidelity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordMigrationProvenance.Params,
@@ -132,29 +164,33 @@ export namespace recordMigrationProvenance {
 }
 
 /**
- * Logs a file extraction or migration event from a source repository path to the target repository.
+ * Records the provenance of an artifact migration from a source monorepo commit to the target repository, capturing path and byte fidelity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [byteIdentical]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [migratedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourceCommit
  * @param {ActionParam.PrimitiveType<"string">} sourcePath
  * @param {ActionParam.PrimitiveType<"string">} sourceRepo
- * @param {ActionParam.PrimitiveType<"string">} [targetPath]
+ * @param {ActionParam.PrimitiveType<"string">} [targetRepo]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordMigrationProvenance extends ActionDefinition<recordMigrationProvenance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordMigrationProvenance';
-    description: 'Logs a file extraction or migration event from a source repository path to the target repository.';
+    description: 'Records the provenance of an artifact migration from a source monorepo commit to the target repository, capturing path and byte fidelity.';
     displayName: 'Record Migration Provenance';
     modifiedEntities: {
       MigrationProvenance: {

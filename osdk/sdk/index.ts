@@ -14,8 +14,10 @@ export {
   AppViewDeployment,
   BlueprintDefinition,
   CustodyRecord,
+  RepositoryAnchor,
   KotobaVerification,
   MigrationProvenance,
+  SekaiShushuDomain,
   ResourceFlowApplication,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

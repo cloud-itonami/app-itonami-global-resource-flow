@@ -2,9 +2,31 @@ export const REPO_FULL_NAME = "cloud-itonami/app-itonami-global-resource-flow" a
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-global-resource-flow-v1" as const;
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.globalresourceflow" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiGlobalResourceFlow" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Global Resource Flow" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for tracking global software resource allocations, custody chains, and application lifecycle across the Itonami monorepo ecosystem." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Global Resource Flow Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for tracking resource-flow application lifecycles, custody chains, blueprint definitions, and Kotoba verification across the cloud-itonami global resource-flow platform." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "globalResourceFlowToRepositoryAnchor",
+    "fromObject": "ResourceFlowApplication",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "globalResourceFlowToCanonicalParent",
+    "fromObject": "ResourceFlowApplication",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 5 as const;
 export const SDK_PACKAGE_NAME = "@itonami/global-resource-flow-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -18,11 +40,11 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "ResourceFlowApplication": "entityId",
+  "BlueprintDefinition": "entityId",
   "CustodyRecord": "entityId",
   "KotobaVerification": "entityId",
-  "AppViewDeployment": "entityId",
   "MigrationProvenance": "entityId",
-  "BlueprintDefinition": "entityId"
+  "AppViewDeployment": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "register-resource-flow-application": {
@@ -37,12 +59,12 @@ export const ACTION_BINDINGS = {
     "objectType": "KotobaVerification",
     "primaryKey": "entityId"
   },
-  "deploy-app-view": {
-    "objectType": "AppViewDeployment",
-    "primaryKey": "entityId"
-  },
   "record-migration-provenance": {
     "objectType": "MigrationProvenance",
+    "primaryKey": "entityId"
+  },
+  "deploy-app-view": {
+    "objectType": "AppViewDeployment",
     "primaryKey": "entityId"
   }
 } as const;

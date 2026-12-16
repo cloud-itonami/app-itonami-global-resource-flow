@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResourceFlowApplication } from './ResourceFlowApplication.js';
+import type { CustodyRecord } from './CustodyRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,40 @@ import type {
 
 export namespace MigrationProvenance {
   export type PropertyKeys =
+    | 'byteIdentical'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'migratedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceCommit'
     | 'sourcePath'
     | 'sourceRepo'
-    | 'targetPath'
+    | 'targetRepo'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly migratedApplications: ResourceFlowApplication.ObjectSet;
+    readonly custodyRecords: $SingleLinkAccessor<CustodyRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ByteIdentical'
+     */
+    readonly byteIdentical: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,6 +90,18 @@ export namespace MigrationProvenance {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SourceCommit'
      */
     readonly sourceCommit: $PropType['string'] | undefined;
@@ -92,9 +120,9 @@ export namespace MigrationProvenance {
     /**
      *   property status: active
      *
-     *   display name: 'TargetPath'
+     *   display name: 'TargetRepo'
      */
-    readonly targetPath: $PropType['string'] | undefined;
+    readonly targetRepo: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface MigrationProvenance extends $ObjectTypeDefinition {
     strictProps: MigrationProvenance.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MigrationProvenance';
-    description: 'A record documenting the extraction or migration of files from one repository path to another.';
+    description: 'A record of artifact migration from a source monorepo to the target repository, capturing commit, path, and byte-level fidelity.';
     displayName: 'Migration Provenance';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,30 @@ export interface MigrationProvenance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      migratedApplications: $ObjectMetadata.Link<ResourceFlowApplication, true>;
+      custodyRecords: $ObjectMetadata.Link<CustodyRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ByteIdentical'
+       */
+      byteIdentical: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,6 +237,18 @@ export interface MigrationProvenance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SourceCommit'
        */
       sourceCommit: $PropertyDef<'string', 'nullable', 'single'>;
@@ -215,9 +267,9 @@ export interface MigrationProvenance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetPath'
+       *   display name: 'TargetRepo'
        */
-      targetPath: $PropertyDef<'string', 'nullable', 'single'>;
+      targetRepo: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
