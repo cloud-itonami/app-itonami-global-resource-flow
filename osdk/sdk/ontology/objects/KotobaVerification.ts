@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CustodyRecord } from './CustodyRecord.js';
+import type { ResourceFlowApplication } from './ResourceFlowApplication.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,38 @@ import type {
 
 export namespace KotobaVerification {
   export type PropertyKeys =
-    | 'checkedAt'
+    | 'assertionCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'invariantCount'
-    | 'passedInvariants'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'passed'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'verificationScript';
 
   export interface Links {
-    readonly verifiedRecord: $SingleLinkAccessor<CustodyRecord>;
+    readonly application: $SingleLinkAccessor<ResourceFlowApplication>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckedAt'
+     *   display name: 'AssertionCount'
      */
-    readonly checkedAt: $PropType['timestamp'] | undefined;
+    readonly assertionCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +70,12 @@ export namespace KotobaVerification {
     /**
      *   property status: active
      *
+     *   display name: 'ExecutedAt'
+     */
+    readonly executedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +88,21 @@ export namespace KotobaVerification {
     /**
      *   property status: active
      *
-     *   display name: 'InvariantCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly invariantCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassedInvariants'
+     *   display name: 'Passed'
      */
-    readonly passedInvariants: $PropType['integer'] | undefined;
+    readonly passed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface KotobaVerification extends $ObjectTypeDefinition {
     strictProps: KotobaVerification.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaVerification';
-    description: 'A Kotoba S-form verification run that checks invariants such as custody integrity or documentation claims.';
+    description: 'A Kotoba S-form verification run that validates ontology constraints, custody claims, and documentation assertions.';
     displayName: 'Kotoba Verification';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface KotobaVerification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      verifiedRecord: $ObjectMetadata.Link<CustodyRecord, false>;
+      application: $ObjectMetadata.Link<ResourceFlowApplication, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,15 @@ export interface KotobaVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CheckedAt'
+       *   display name: 'AssertionCount'
        */
-      checkedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      assertionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +205,12 @@ export interface KotobaVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExecutedAt'
+       */
+      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +223,21 @@ export interface KotobaVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvariantCount'
+       *   display name: 'OntologyVerificationState'
        */
-      invariantCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassedInvariants'
+       *   display name: 'Passed'
        */
-      passedInvariants: $PropertyDef<'integer', 'nullable', 'single'>;
+      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

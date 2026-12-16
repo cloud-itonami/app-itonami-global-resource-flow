@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ResourceFlowApplication } from './ResourceFlowApplication.js';
+import type { AppViewDeployment } from './AppViewDeployment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,18 +20,24 @@ export namespace BlueprintDefinition {
   export type PropertyKeys =
     | 'blueprintId'
     | 'blueprintName'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'domainKeyword'
+    | 'domainSlug'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fileCount'
     | 'governanceStatus'
     | 'isicRev5Code'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'totalBytes'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly definedApplications: ResourceFlowApplication.ObjectSet;
+    readonly applications: $SingleLinkAccessor<ResourceFlowApplication>;
+    readonly appViewDeployments: AppViewDeployment.ObjectSet;
   }
 
   export interface Props {
@@ -49,15 +56,21 @@ export namespace BlueprintDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DomainKeyword'
+     *   display name: 'DomainSlug'
      */
-    readonly domainKeyword: $PropType['string'] | undefined;
+    readonly domainSlug: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,6 +92,12 @@ export namespace BlueprintDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'FileCount'
+     */
+    readonly fileCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -88,6 +107,24 @@ export namespace BlueprintDefinition {
      *   display name: 'IsicRev5Code'
      */
     readonly isicRev5Code: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalBytes'
+     */
+    readonly totalBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +167,7 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
     strictProps: BlueprintDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BlueprintDefinition';
-    description: 'An EDN blueprint that declares domain classification, ISIC code, and resource-flow metadata for an application.';
+    description: 'A declarative blueprint specification defining the structure, domain, and ISIC classification for a resource-flow application scaffold.';
     displayName: 'Blueprint Definition';
     icon: {
       type: 'blueprint';
@@ -139,13 +176,14 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      definedApplications: $ObjectMetadata.Link<ResourceFlowApplication, true>;
+      applications: $ObjectMetadata.Link<ResourceFlowApplication, false>;
+      appViewDeployments: $ObjectMetadata.Link<AppViewDeployment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -166,15 +204,21 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DomainKeyword'
+       *   display name: 'DomainSlug'
        */
-      domainKeyword: $PropertyDef<'string', 'nullable', 'single'>;
+      domainSlug: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,6 +240,12 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FileCount'
+       */
+      fileCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -205,6 +255,24 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
        *   display name: 'IsicRev5Code'
        */
       isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalBytes'
+       */
+      totalBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,8 +17,8 @@ export namespace registerResourceFlowApplication {
       nullable: false;
       type: 'string';
     };
-    boundary: {
-      displayName: 'Boundary';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -65,6 +65,24 @@ export namespace registerResourceFlowApplication {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -80,12 +98,12 @@ export namespace registerResourceFlowApplication {
   };
 
   /**
-   * Registers a new application artifact with its blueprint ID, ISIC classification, and domain boundary.
+   * Registers a new resource-flow application with its blueprint reference, ISIC classification, and initial execution mode.
    */
   export interface Params {
     readonly blueprintId: ActionParam.PrimitiveType<'string'>;
 
-    readonly boundary?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,6 +119,12 @@ export namespace registerResourceFlowApplication {
 
     readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
@@ -109,7 +133,7 @@ export namespace registerResourceFlowApplication {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new application artifact with its blueprint ID, ISIC classification, and domain boundary.
+     * Registers a new resource-flow application with its blueprint reference, ISIC classification, and initial execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerResourceFlowApplication.Params,
@@ -124,14 +148,14 @@ export namespace registerResourceFlowApplication {
 }
 
 /**
- * Registers a new application artifact with its blueprint ID, ISIC classification, and domain boundary.
+ * Registers a new resource-flow application with its blueprint reference, ISIC classification, and initial execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} blueprintId
- * @param {ActionParam.PrimitiveType<"string">} [boundary]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} domainSlug
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -139,13 +163,16 @@ export namespace registerResourceFlowApplication {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerResourceFlowApplication extends ActionDefinition<registerResourceFlowApplication.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerResourceFlowApplication';
-    description: 'Registers a new application artifact with its blueprint ID, ISIC classification, and domain boundary.';
+    description: 'Registers a new resource-flow application with its blueprint reference, ISIC classification, and initial execution mode.';
     displayName: 'Register Resource Flow Application';
     modifiedEntities: {
       ResourceFlowApplication: {

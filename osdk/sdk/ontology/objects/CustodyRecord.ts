@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ResourceFlowApplication } from './ResourceFlowApplication.js';
-import type { KotobaVerification } from './KotobaVerification.js';
+import type { MigrationProvenance } from './MigrationProvenance.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,22 +19,25 @@ import type {
 export namespace CustodyRecord {
   export type PropertyKeys =
     | 'byteCount'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'custodyChainValid'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'extractionTimestamp'
     | 'fileCount'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'sourceCommit'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceCommitHash'
     | 'sourcePath'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'validationDigest';
 
   export interface Links {
     readonly application: $SingleLinkAccessor<ResourceFlowApplication>;
-    readonly verifications: KotobaVerification.ObjectSet;
+    readonly migrationProvenance: MigrationProvenance.ObjectSet;
   }
 
   export interface Props {
@@ -47,9 +50,21 @@ export namespace CustodyRecord {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CustodyChainValid'
+     */
+    readonly custodyChainValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -71,6 +86,12 @@ export namespace CustodyRecord {
     /**
      *   property status: active
      *
+     *   display name: 'ExtractionTimestamp'
+     */
+    readonly extractionTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'FileCount'
      */
     readonly fileCount: $PropType['integer'] | undefined;
@@ -83,15 +104,21 @@ export namespace CustodyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceCommit'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceCommit: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceCommitHash'
+     */
+    readonly sourceCommitHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,12 +137,6 @@ export namespace CustodyRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +167,7 @@ export interface CustodyRecord extends $ObjectTypeDefinition {
     strictProps: CustodyRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CustodyRecord';
-    description: 'An immutable record tracking the provenance and custody chain of a file or artifact extracted from the monorepo.';
+    description: 'An immutable custody chain entry tracking the provenance and integrity of a resource-flow artifact through its lifecycle.';
     displayName: 'Custody Record';
     icon: {
       type: 'blueprint';
@@ -155,14 +176,14 @@ export interface CustodyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       application: $ObjectMetadata.Link<ResourceFlowApplication, false>;
-      verifications: $ObjectMetadata.Link<KotobaVerification, true>;
+      migrationProvenance: $ObjectMetadata.Link<MigrationProvenance, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,9 +198,21 @@ export interface CustodyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CustodyChainValid'
+       */
+      custodyChainValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,6 +234,12 @@ export interface CustodyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExtractionTimestamp'
+       */
+      extractionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'FileCount'
        */
       fileCount: $PropertyDef<'integer', 'nullable', 'single'>;
@@ -213,15 +252,21 @@ export interface CustodyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceCommit'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceCommit: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceCommitHash'
+       */
+      sourceCommitHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,12 +285,6 @@ export interface CustodyRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.CustodyRecord';
     status: 'ACTIVE';

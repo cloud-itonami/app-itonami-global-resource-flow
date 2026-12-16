@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeKotobaVerification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkedAt: {
-      displayName: 'CheckedAt';
+    assertionCount: {
+      displayName: 'AssertionCount';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,6 +41,12 @@ export namespace executeKotobaVerification {
       nullable: false;
       type: 'string';
     };
+    executedAt: {
+      displayName: 'ExecutedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,22 +59,22 @@ export namespace executeKotobaVerification {
       nullable: false;
       type: 'string';
     };
-    invariantCount: {
-      displayName: 'InvariantCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    passedInvariants: {
-      displayName: 'PassedInvariants';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    status: {
-      displayName: 'Status';
+    passed: {
+      displayName: 'Passed';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +98,12 @@ export namespace executeKotobaVerification {
   };
 
   /**
-   * Triggers a Kotoba S-form invariant check against a custody record or documentation claims.
+   * Executes a Kotoba S-form verification script against the ontology, recording pass/fail status and assertion counts.
    */
   export interface Params {
-    readonly checkedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly assertionCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,15 +111,17 @@ export namespace executeKotobaVerification {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly executedAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly invariantCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly passedInvariants?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly passed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace executeKotobaVerification {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers a Kotoba S-form invariant check against a custody record or documentation claims.
+     * Executes a Kotoba S-form verification script against the ontology, recording pass/fail status and assertion counts.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeKotobaVerification.Params,
@@ -132,21 +148,23 @@ export namespace executeKotobaVerification {
 }
 
 /**
- * Triggers a Kotoba S-form invariant check against a custody record or documentation claims.
+ * Executes a Kotoba S-form verification script against the ontology, recording pass/fail status and assertion counts.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} checkedAt
+ * @param {ActionParam.PrimitiveType<"integer">} [assertionCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} executedAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [invariantCount]
- * @param {ActionParam.PrimitiveType<"integer">} [passedInvariants]
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} passed
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} verificationScript
@@ -154,7 +172,7 @@ export namespace executeKotobaVerification {
 export interface executeKotobaVerification extends ActionDefinition<executeKotobaVerification.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeKotobaVerification';
-    description: 'Triggers a Kotoba S-form invariant check against a custody record or documentation claims.';
+    description: 'Executes a Kotoba S-form verification script against the ontology, recording pass/fail status and assertion counts.';
     displayName: 'Execute Kotoba Verification';
     modifiedEntities: {
       KotobaVerification: {

@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployAppView {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buildTool: {
-      displayName: 'BuildTool';
+    buildTimestamp: {
+      displayName: 'BuildTimestamp';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,6 +28,18 @@ export namespace deployAppView {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    deployed: {
+      displayName: 'Deployed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    deploymentId: {
+      displayName: 'DeploymentId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,8 +59,8 @@ export namespace deployAppView {
       nullable: false;
       type: 'string';
     };
-    framework: {
-      displayName: 'Framework';
+    frameworkVersion: {
+      displayName: 'FrameworkVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,17 +71,23 @@ export namespace deployAppView {
       nullable: false;
       type: 'string';
     };
-    isDeployed: {
-      displayName: 'IsDeployed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    lastBuildAt: {
-      displayName: 'LastBuildAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    uiSlug: {
+      displayName: 'UiSlug';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,21 +101,21 @@ export namespace deployAppView {
       nullable: false;
       type: 'string';
     };
-    viewId: {
-      displayName: 'ViewId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Marks an App View Deployment as deployed and records the last build timestamp.
+   * Creates or updates an App View deployment record for the Svelte-based global UI, tracking build artifacts and serving configuration.
    */
   export interface Params {
-    readonly buildTool: ActionParam.PrimitiveType<'string'>;
+    readonly buildTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deployed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly deploymentId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,25 +123,25 @@ export namespace deployAppView {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly framework: ActionParam.PrimitiveType<'string'>;
+    readonly frameworkVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeployed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastBuildAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly uiSlug: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly viewId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks an App View Deployment as deployed and records the last build timestamp.
+     * Creates or updates an App View deployment record for the Svelte-based global UI, tracking build artifacts and serving configuration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployAppView.Params,
@@ -132,29 +156,32 @@ export namespace deployAppView {
 }
 
 /**
- * Marks an App View Deployment as deployed and records the last build timestamp.
+ * Creates or updates an App View deployment record for the Svelte-based global UI, tracking build artifacts and serving configuration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} buildTool
+ * @param {ActionParam.PrimitiveType<"timestamp">} [buildTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [deployed]
+ * @param {ActionParam.PrimitiveType<"string">} deploymentId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} framework
+ * @param {ActionParam.PrimitiveType<"string">} frameworkVersion
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDeployed]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastBuildAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} uiSlug
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} viewId
  */
 export interface deployAppView extends ActionDefinition<deployAppView.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployAppView';
-    description: 'Marks an App View Deployment as deployed and records the last build timestamp.';
+    description: 'Creates or updates an App View deployment record for the Svelte-based global UI, tracking build artifacts and serving configuration.';
     displayName: 'Deploy App View';
     modifiedEntities: {
       AppViewDeployment: {

@@ -1,10 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CustodyRecord } from './CustodyRecord.js';
-import type { AppViewDeployment } from './AppViewDeployment.js';
-import type { MigrationProvenance } from './MigrationProvenance.js';
 import type { BlueprintDefinition } from './BlueprintDefinition.js';
+import type { CustodyRecord } from './CustodyRecord.js';
+import type { KotobaVerification } from './KotobaVerification.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,7 +22,7 @@ import type {
 export namespace ResourceFlowApplication {
   export type PropertyKeys =
     | 'blueprintId'
-    | 'boundary'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'domainSlug'
     | 'egressPermitted'
@@ -29,14 +30,18 @@ export namespace ResourceFlowApplication {
     | 'executionMode'
     | 'governanceStatus'
     | 'isicRev5Code'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly appViews: AppViewDeployment.ObjectSet;
+    readonly blueprintDefinition: BlueprintDefinition.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly custodyRecords: CustodyRecord.ObjectSet;
-    readonly governingBlueprint: $SingleLinkAccessor<BlueprintDefinition>;
-    readonly migrationRecord: $SingleLinkAccessor<MigrationProvenance>;
+    readonly kotobaVerifications: KotobaVerification.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -49,9 +54,9 @@ export namespace ResourceFlowApplication {
     /**
      *   property status: active
      *
-     *   display name: 'Boundary'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly boundary: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,6 +102,24 @@ export namespace ResourceFlowApplication {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -136,7 +159,7 @@ export interface ResourceFlowApplication extends $ObjectTypeDefinition {
     strictProps: ResourceFlowApplication.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResourceFlowApplication';
-    description: 'A top-level application artifact within the Itonami monorepo that declares its resource-flow domain and ISIC classification.';
+    description: 'A registered resource-flow application extracted or deployed within the global resource-flow platform, identified by its blueprint ID and ISIC classification.';
     displayName: 'Resource Flow Application';
     icon: {
       type: 'blueprint';
@@ -145,16 +168,17 @@ export interface ResourceFlowApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appViews: $ObjectMetadata.Link<AppViewDeployment, true>;
+      blueprintDefinition: $ObjectMetadata.Link<BlueprintDefinition, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       custodyRecords: $ObjectMetadata.Link<CustodyRecord, true>;
-      governingBlueprint: $ObjectMetadata.Link<BlueprintDefinition, false>;
-      migrationRecord: $ObjectMetadata.Link<MigrationProvenance, false>;
+      kotobaVerifications: $ObjectMetadata.Link<KotobaVerification, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -169,9 +193,9 @@ export interface ResourceFlowApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Boundary'
+       *   display name: 'CanonicalTargetId'
        */
-      boundary: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,6 +238,24 @@ export interface ResourceFlowApplication extends $ObjectTypeDefinition {
        *   display name: 'IsicRev5Code'
        */
       isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
